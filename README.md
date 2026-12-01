@@ -1,6 +1,6 @@
 # Бірге — доска задач, на которой команда видит одно и то же
 
-[![CI](https://github.com/A160LKN/birge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/A160LKN/birge/actions/workflows/ci.yml)
+[![CI](https://github.com/A160LKN/birge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/A160LKN/birge/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-3d5f8a)](LICENSE)
 
 [EN](README.en.md)
 
@@ -21,6 +21,13 @@ Fullstack-приложение: доски с колонками и карточ
 **[Открыть Бірге →](https://birge-seven.vercel.app)** · [документация API](https://birge-api-j4n8.onrender.com/docs). Сервер на бесплатном хостинге засыпает после простоя, поэтому первая загрузка может идти до минуты.
 
 **Попробовать вдвоём:** откройте сайт в двух браузерах и войдите как `aliya@birge.kz` и `bauyrzhan@birge.kz`, пароль `birge-demo`.
+
+## О проекте
+
+- **Назначение:** совместная доска задач, обновляющаяся в реальном времени.
+- **Какую задачу решает:** изменения нескольких пользователей должны доходить до всех сразу, без потерь и без молчаливой перезаписи чужих правок.
+- **Для кого:** небольшие команды; разработчики и QA систем реального времени.
+- **Статус:** демо опубликовано, проект поддерживается.
 
 ## Что умеет
 
@@ -129,3 +136,9 @@ shared/               — общие примеры для алгоритма п
 2. **Фронтенд** — проверка, что типы совпадают со схемой API, TypeScript, ESLint, Prettier, тесты, сборка.
 3. **E2E** — API с обработчиком задач на PostgreSQL, сверка схемы с работающим сервером, Playwright.
 4. **Docker** — сборка образа, `docker compose up` и смоук: здоровье, вход демо-пользователя, доска.
+
+## Авторство и лицензия
+
+© 2026 Айбол Казбаев. Исходный код открыт по лицензии MIT ([LICENSE](LICENSE)): его можно использовать, изменять и распространять при сохранении уведомления об авторских правах. Название проекта и его оформление лицензией не передаются.
+
+Вопросы и предложения — [aibolkazbayev@gmail.com](mailto:aibolkazbayev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/aibolkazbayev/). Об уязвимостях — по [политике безопасности](SECURITY.md).

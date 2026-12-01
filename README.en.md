@@ -1,6 +1,6 @@
 # Birge — a task board where the whole team sees the same thing
 
-[![CI](https://github.com/A160LKN/birge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/A160LKN/birge/actions/workflows/ci.yml)
+[![CI](https://github.com/A160LKN/birge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/A160LKN/birge/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-3d5f8a)](LICENSE)
 
 [RU](README.md)
 
@@ -17,6 +17,13 @@ _Birge_ means "together" in Kazakh.
 **[Open Birge →](https://birge-seven.vercel.app)** · [API docs](https://birge-api-j4n8.onrender.com/docs). The server runs on a free tier and sleeps when idle, so the first load can take up to a minute. The interface is in Russian.
 
 **Try it with two users:** open the site in two browsers and sign in as `aliya@birge.kz` and `bauyrzhan@birge.kz`, password `birge-demo`.
+
+## About
+
+- **Purpose:** A collaborative task board that updates in real time.
+- **Problem it solves:** Changes by several users must reach everyone at once, without loss and without silently overwriting others’ edits.
+- **Who it is for:** Small teams; developers and QA engineers of real-time systems.
+- **Status:** Live demo published; maintained.
 
 ## Features
 
@@ -106,3 +113,9 @@ cd frontend && npm run test:e2e         # E2E against the API at localhost:8000
 2. **Frontend** — checks that types match the API schema, TypeScript, ESLint, Prettier, tests, build.
 3. **E2E** — the API with the job worker on PostgreSQL, schema check against the running server, Playwright.
 4. **Docker** — image build, `docker compose up` and a smoke test: health, demo user sign-in, board.
+
+## Authorship and license
+
+© 2026 Aibol Kazbayev. The source code is available under the MIT License ([LICENSE](LICENSE)): you may use, modify and distribute it provided the copyright notice is kept. The project name and visual identity are not licensed.
+
+Questions and suggestions — [aibolkazbayev@gmail.com](mailto:aibolkazbayev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/aibolkazbayev/). Vulnerabilities — see the [security policy](SECURITY.md).
