@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/A160LKN/birge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/A160LKN/birge/actions/workflows/ci.yml)
 
-[Русский](README.md) · **English**
+[RU](README.md)
 
 A fullstack app with boards, columns and cards that update for every member in real time. A teammate drags a card — on your screen it moves in the same second, highlighted in their colour and labelled with their name. Two people edit the same description — nobody's text is silently overwritten. Image attachments get thumbnails and boards export to CSV, all in the background.
 
