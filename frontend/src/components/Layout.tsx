@@ -5,6 +5,8 @@ import { Avatar } from './Avatar';
 import { Icon } from './Icon';
 import styles from './Layout.module.css';
 
+const APP_VERSION = __APP_VERSION__;
+
 export function Layout() {
   const { user, logout } = useAuth();
   const { theme, toggle } = useTheme();
@@ -21,6 +23,15 @@ export function Layout() {
           </svg>
           Бірге
         </Link>
+        <a
+          className={styles.version}
+          href={`https://github.com/A160LKN/birge/releases/tag/v${APP_VERSION}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Версия ${APP_VERSION} — что нового (откроется в новой вкладке)`}
+        >
+          v{APP_VERSION}
+        </a>
         <div className={styles.right}>
           <button
             type="button"

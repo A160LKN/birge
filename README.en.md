@@ -114,6 +114,8 @@ cd frontend && npm run test:e2e         # E2E against the API at localhost:8000
 3. **E2E** — the API with the job worker on PostgreSQL, schema check against the running server, Playwright.
 4. **Docker** — image build, `docker compose up` and a smoke test: health, demo user sign-in, board.
 
+A new version merged into `main` becomes a [GitHub release](https://github.com/A160LKN/birge/releases) automatically. Change history is in [CHANGELOG.md](CHANGELOG.md) (in Russian), versioning rules in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Authorship and license
 
 © 2026 Aibol Kazbayev. The source code is available under the MIT License ([LICENSE](LICENSE)): you may use, modify and distribute it provided the copyright notice is kept. The project name and visual identity are not licensed.

@@ -1,0 +1,56 @@
+name: Release
+
+# Новая версия в frontend/package.json, попавшая в main, — новый релиз GitHub с тегом vX.Y.Z.
+# Описание релиза — раздел этой версии из CHANGELOG.md. Если тег уже есть, ничего не делается.
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Релиз GitHub для новой версии
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # создать тег и релиз
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Версия совпадает во всех файлах
+        run: node scripts/check-version.mjs
+
+      - name: Есть ли уже тег этой версии
+        id: version
+        run: |
+          VERSION=$(node scripts/release-notes.mjs --version)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "Тег v$VERSION уже есть — релиз не нужен"
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Создать релиз
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node scripts/release-notes.mjs "$VERSION" > "$RUNNER_TEMP/notes.md"
+          # Версия с суффиксом (1.2.0-beta.1) — предварительный выпуск, остальные становятся Latest
+          case "$VERSION" in
+            *-*) FLAGS="--prerelease --latest=false" ;;
+            *)   FLAGS="--latest" ;;
+          esac
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" $FLAGS
