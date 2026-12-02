@@ -15,8 +15,10 @@ const found = {
 };
 
 const wrong = Object.entries(found).filter(([, v]) => v !== version);
-const section = new RegExp(`^## \\[${version.replaceAll('.', '\\.')}\\]`, 'm');
-if (!section.test(read('CHANGELOG.md'))) wrong.push(['CHANGELOG.md', `нет раздела «## [${version}]»`]);
+const heading = `## [${version}]`;
+if (!read('CHANGELOG.md').split('\n').some((line) => line.startsWith(heading))) {
+  wrong.push(['CHANGELOG.md', `нет раздела «${heading}»`]);
+}
 if (wrong.length) {
   console.error(`Версия в frontend/package.json — ${version}, но:`);
   for (const [file, v] of wrong) console.error(`  ${file}: ${v ?? 'не найдена'}`);

@@ -24,8 +24,8 @@ if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(target)) {
 }
 
 const lines = read('CHANGELOG.md').split('\n');
-const escaped = target.replaceAll('.', '\\.');
-const start = lines.findIndex((line) => new RegExp(`^## \\[${escaped}\\]`).test(line));
+const heading = `## [${target}]`;
+const start = lines.findIndex((line) => line.startsWith(heading));
 if (start === -1) {
   console.error(`В CHANGELOG.md нет раздела «## [${target}]»`);
   process.exit(1);
