@@ -28,7 +28,7 @@ export function Layout() {
           href={`https://github.com/A160LKN/birge/releases/tag/v${APP_VERSION}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Версия ${APP_VERSION} — что нового (откроется в новой вкладке)`}
+          aria-label={`v${APP_VERSION} — что нового в этой версии (откроется в новой вкладке)`}
         >
           v{APP_VERSION}
         </a>
