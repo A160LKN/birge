@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title="Бірге API",
-    version="1.0.0",
+    version="1.1.0",
     description="Доска задач для команды: карточки в реальном времени, вложения, фоновые задачи.",
     lifespan=lifespan,
 )

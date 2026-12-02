@@ -4,7 +4,9 @@
 
 ## [Unreleased]
 
-Изменения в `main` после 1.0.0; номер версии ещё не повышен.
+## [1.1.0] — 2026-12-02
+
+Предпросмотр ссылки на сайт, защита входа и регистрации, исправления безопасности и производительности по итогам аудита.
 
 ### Added
 
@@ -89,5 +91,6 @@
 
 </details>
 
-[Unreleased]: https://github.com/A160LKN/birge/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/A160LKN/birge/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/A160LKN/birge/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/A160LKN/birge/releases/tag/v1.0.0
